@@ -1,0 +1,7 @@
+[build]
+jobs = 1
+
+# SQLCipher is compiled from the source bundled with rusqlite. It takes its
+# cryptography from AWS-LC, so no OpenSSL install is needed on the build PC.
+[env]
+LIBSQLITE3_FLAGS = "-DSQLCIPHER_CRYPTO_CUSTOM=aws_lc_sqlcipher_setup -DSQLITE_EXTRA_INIT_MUTEXED=sqlcipher_extra_init"

@@ -1,0 +1,289 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 Waseem Anjum */
+
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-hover: var(--hover);
+  --color-picked: var(--picked);
+  --color-tide: var(--tide);
+  --color-on-tide: var(--on-tide);
+  --color-lamp: var(--lamp);
+  --color-lamp-bg: var(--lamp-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --color-quiet: var(--quiet);
+  --font-sans: "Instrument Sans Variable", "Segoe UI", sans-serif;
+  --font-figure: "Spectral", Georgia, serif;
+  --radius-ctl: 5px;
+  --radius-dlg: 9px;
+  --shadow-float: var(--shadow);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 13px / 1.45 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    cursor: default;
+  }
+  button,
+  a,
+  label,
+  summary {
+    cursor: default;
+  }
+  input,
+  textarea,
+  .selectable {
+    user-select: text;
+  }
+  :focus-visible {
+    outline: 2px solid var(--tide);
+    outline-offset: 1px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--tide) 30%, transparent);
+  }
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--quiet) 60%, transparent);
+    border: 3px solid transparent;
+    border-radius: 6px;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--quiet);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      /* biome-ignore lint/complexity/noImportantStyles: has to win over every component */
+      transition-duration: 0s !important;
+      /* biome-ignore lint/complexity/noImportantStyles: as above */
+      animation-duration: 0s !important;
+    }
+  }
+}
+
+@layer components {
+  .figure {
+    font-family: var(--font-figure);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: var(--radius-ctl);
+    border: 1px solid var(--line);
+    background: var(--raised);
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 120ms ease-out,
+      border-color 120ms ease-out;
+  }
+  .btn:disabled {
+    opacity: 0.5;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: var(--quiet);
+  }
+  .btn:active:not(:disabled) {
+    background: var(--picked);
+  }
+  .btn-main {
+    background: var(--tide);
+    border-color: var(--tide);
+    color: var(--on-tide);
+  }
+  .btn-main:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--tide) 88%, var(--ink));
+    border-color: transparent;
+  }
+  .btn-main:active:not(:disabled) {
+    background: color-mix(in srgb, var(--tide) 78%, var(--ink));
+  }
+  .btn-bad {
+    background: var(--bad);
+    border-color: var(--bad);
+    color: var(--sheet);
+  }
+  .btn-plain {
+    background: transparent;
+    border-color: transparent;
+  }
+  .btn-plain:hover:not(:disabled) {
+    background: var(--hover);
+    border-color: transparent;
+  }
+  .btn-icon {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    color: var(--soft);
+  }
+  .btn-icon:hover:not(:disabled) {
+    color: var(--ink);
+  }
+  .field {
+    height: 30px;
+    width: 100%;
+    padding: 0 9px;
+    border-radius: var(--radius-ctl);
+    border: 1px solid color-mix(in srgb, var(--quiet) 70%, var(--line));
+    background: var(--raised);
+    color: var(--ink);
+  }
+  .field::placeholder {
+    color: var(--soft);
+    opacity: 0.85;
+  }
+  .field:focus-visible {
+    outline-offset: -1px;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--bad);
+  }
+  textarea.field {
+    height: auto;
+    padding: 6px 9px;
+    resize: none;
+  }
+  .popup {
+    background: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    box-shadow: var(--shadow);
+    outline: none;
+    transform-origin: var(--transform-origin);
+    transition:
+      opacity 120ms ease-out,
+      scale 120ms ease-out;
+  }
+  .popup[data-starting-style],
+  .popup[data-ending-style] {
+    opacity: 0;
+    scale: 0.98;
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    padding: 0 10px;
+    margin: 0 4px;
+    border-radius: 4px;
+    outline: none;
+  }
+  .item[data-highlighted],
+  .item[aria-selected="true"] {
+    background: var(--picked);
+  }
+  .item[data-disabled] {
+    opacity: 0.5;
+  }
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 19px;
+    height: 18px;
+    padding: 0 5px;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    background: var(--sheet);
+    color: var(--soft);
+    font-family: inherit;
+    font-size: 11px;
+    line-height: 1;
+  }
+  .row {
+    border-bottom: 1px solid var(--line);
+  }
+  .row:hover {
+    background: var(--hover);
+  }
+  .row[aria-selected="true"] {
+    background: var(--picked);
+  }
+  .swatch {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 2.5px;
+  }
+  .drag {
+    app-region: drag;
+  }
+  .no-drag {
+    app-region: no-drag;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+.rise {
+  animation: rise 180ms ease-out;
+}
+
+/* Windows high contrast replaces every colour, so state is drawn with outlines. */
+@media (forced-colors: active) {
+  [aria-selected="true"],
+  [aria-pressed="true"],
+  .item[data-highlighted],
+  nav [aria-current]:not(.btn-icon) {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  /* Project colours mean something, and always have a name beside them. */
+  [data-swatch],
+  [role="img"] svg,
+  [data-testid="strip"] svg {
+    forced-color-adjust: none;
+  }
+  [role="switch"][data-checked] {
+    background: Highlight;
+  }
+  .bg-lamp,
+  .bg-tide {
+    background: Highlight;
+  }
+}

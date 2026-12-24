@@ -1,0 +1,16 @@
+node_modules/
+dist/
+/release/
+target/
+.fixtures/
+.dev-keys/
+test-results/
+src-tauri/gen/schemas/
+*.log
+.internal/
+.claude/
+.impeccable/
+.env*
+*.db
+*.db-*
+.publish-log
